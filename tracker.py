@@ -2,7 +2,7 @@
 # Write your program in this file. It's the one you turn in.
 # Work in order: Level 1 first, then 2, 3, 4, 5. Run "python check.py" any time.
 #
-# My plan:
+# My plan: For level 1, I will loop for checkins and see if there is a resolution on that day. If there is, then I will add one to a variable I call total_checkins.
 #
 
 from datetime import date, timedelta
@@ -13,7 +13,11 @@ from data import CHECKINS, GOALS, RAW_LOG, TODAY
 # -------- Level 1 --------
 # How many different days have a check in for this resolution.
 def days_done(checkins, resolution):
-    return None
+    total_checkins = 0
+    for i in checkins:
+        if i == resolution:
+            total_checkins += 1
+    return total_checkins
 
 
 # -------- Level 2 --------
