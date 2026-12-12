@@ -17,7 +17,7 @@ def days_done(checkins, resolution):
     for i in checkins:
         if i == resolution:
             total_checkins += 1
-    return total_checkins
+    print(total_checkins)
 
 
 # -------- Level 2 --------
