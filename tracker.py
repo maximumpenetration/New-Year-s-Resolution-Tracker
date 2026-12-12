@@ -14,10 +14,10 @@ from data import CHECKINS, GOALS, RAW_LOG, TODAY
 # How many different days have a check in for this resolution.
 def days_done(checkins, resolution):
     total_checkins = 0
-    for i in checkins:
-        if i == resolution:
+    for resolutions in checkins:
+        if resolutions == resolution:
             total_checkins += 1
-    print(total_checkins)
+    return total_checkins
 
 
 # -------- Level 2 --------
