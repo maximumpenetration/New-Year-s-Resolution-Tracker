@@ -13,7 +13,7 @@ from data import CHECKINS, GOALS, RAW_LOG, TODAY
 # -------- Level 1 --------
 # How many different days have a check in for this resolution.
 def days_done(checkins, resolution):
-     diff_days = set()
+    diff_days = set()
     for item in checkins:
         if item[1] == resolution:
             diff_days.add(item[0])
@@ -24,24 +24,43 @@ def days_done(checkins, resolution):
 # -------- Level 2 --------
 # (longest, current) streak of days in a row. A missed day breaks it.
 def daily_streaks(checkins, resolution, today):
-    longest = 1
-    current = 1
-    remove_duplicates = set()
+    checkin_dates = set()
+
     for item in checkins:
-        if item[1] == resolution:
-            remove_duplicates.add(item[0])
-        if not remove_duplicates:
-            return (0,0)
-    for i in remove_duplicates:
-        if ???:
-            current += 1
-            if current >= longest:
-                longest = current
-        elif ???:
-            current = 1
+        day, item_resolution = item
+        if item_resolution == resolution:
+            checkin_dates.add(date.fromisoformat(day))
+
+    if not checkin_dates:
+        return (0, 0)
+
+    dates = list(checkin_dates)
+    dates.sort()
+
+    longest = 0
+    streak = 0
+    for index in range(len(dates)):
+        if index == 0:
+            streak = 1
+        elif dates[index] == dates[index - 1] + timedelta(days=1):
+            streak += 1
+        else:
+            streak = 1
+
+        longest = max(longest, streak)
+
+    current_day = date.fromisoformat(today)
+
+    if current_day not in checkin_dates:
+        current_day -= timedelta(days=1)
+
+    current = 0
+    
+    while current_day in checkin_dates:
+        current += 1
+        current_day -= timedelta(days=1)
 
     return (longest, current)
-
 
 # -------- Level 3 --------
 # Same as Level 2, with one freeze per calendar month.
